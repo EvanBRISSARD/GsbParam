@@ -66,12 +66,13 @@ class ControleurAdmin{
         include ("vues/v_modiferProduit.php");
     }
 
-    public function updateProduit($re){
-        if (!isset($re['produit'], $re['description'], $re['prix'], $re['categories'])){
-                $msgErreurs[]='information update invalides.';
+    public function updateProduit($idProduit){
+        if (!isset($idProduit['produit'], $_POST['description'], $_POST['prix'], $_POST['categories'])){
+                $msgErreurs[]='Modification invalides.';
                 include("vues/v_erreurs.php");
-                include("vues/v_login.html");
         }
-        var_dump($re);
+        var_dump($_POST);
+        var_dump($_REQUEST);
+        var_dump($idProduit);
     }
 }
