@@ -177,5 +177,26 @@ class ModeleFront extends Modele{
 		}
 	}
 
+	public function updateProduit($description, $prix, $idCategorie, $IdProduit) {
+		try {
+			$req = 'UPDATE produit p
+					SET p.description = :description,
+						p.prix = :prix,
+						p.idCategorie = :idCategorie
+					WHERE p.id = :idProsuit;';
+
+			$req = $this->executerRequete($req, array(
+				':description'=>$description,
+				':prix'=>$prix,
+				':idCategorie'=> $idCategorie,
+				':idProsuit' => $IdProduit
+			));
+			
+		} catch(PDOException $e) {
+			print "Erreur !: " . $e->getMessage();
+        	die();
+		}
+	}
+
 }
 ?>

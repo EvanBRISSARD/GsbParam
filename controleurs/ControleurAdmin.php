@@ -67,12 +67,14 @@ class ControleurAdmin{
     }
 
     public function updateProduit($idProduit){
-        if (!isset($idProduit['produit'], $_POST['description'], $_POST['prix'], $_POST['categories'])){
+        if (!isset($_GET['produit'], $_POST['description'], $_POST['prix'], $_POST['categories'])){
                 $msgErreurs[]='Modification invalides.';
                 include("vues/v_erreurs.php");
+                die();
         }
-        var_dump($_POST);
-        var_dump($_REQUEST);
-        var_dump($idProduit);
+        $this->modeleFront->updateProduit($_POST['description'], $_POST['prix'],  $_POST['categories'], $_GET['produit']);
+        
+        $message = "Modification réussie.";
+        include ("vues/v_message.php");
     }
 }
